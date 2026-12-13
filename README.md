@@ -1,77 +1,108 @@
-# Mr. Haze — the Mind Reader
+<p align="center">
+  <img src="assets/hero.svg" alt="Mr. Haze — the Mind Reader, animated banner" width="100%">
+</p>
 
-A "mind reader" guessing game prank, with a secret control room only you can access.
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-7bd88f?style=for-the-badge&labelColor=1a1030"></a>
+  <img alt="Built with Netlify Functions" src="https://img.shields.io/badge/backend-Netlify%20Functions-ffd24a?style=for-the-badge&labelColor=1a1030">
+  <img alt="Status" src="https://img.shields.io/badge/status-chill%20%E2%86%92%20frustrated%20%E2%86%92%20ugly-e8493f?style=for-the-badge&labelColor=1a1030">
+</p>
 
-**Live demo flow:** your friend opens the main page and answers questions. You (the
-admin) type the questions from a hidden control room, and can drop in a picture for
-the big reveal.
+<img src="assets/divider.svg" width="100%">
 
-## Features
-- Chill → frustrated → ugly mood escalation as the game goes on, with Mr. Haze
-  floating around the screen
-- Auto-questions kick in if the admin goes quiet
-- Admin-only control room, locked behind a password (`ADMIN_PASSWORD`)
-- Optional live "aura" camera share — opt-in, shown to the player the whole time,
-  and never saved (see `netlify/functions/api.mjs`)
-- Multiple admins can share the control room at once; the log tags who typed what,
-  and the player never sees that log
-- A refresh always starts a brand-new game
-- Final "PRANKED BY ..." reveal, 30 seconds after the last guess
+A "mind reader" guessing-game prank, with a secret control room only you can access.
+Your friend answers questions on the main page. You type the questions from a hidden
+admin page, and Mr. Haze gets visibly less chill with every question — right up to a
+full mood-and-color transformation for the big reveal.
 
-## Stack
-- Plain HTML/CSS/JS for the front end (`public/`)
-- One Netlify Function (`netlify/functions/api.mjs`) for shared game state
-- [Netlify Blobs](https://docs.netlify.com/blobs/overview/) for storage — no database to set up
+<img src="assets/divider.svg" width="100%">
 
-## Deploy it yourself
+## ✨ What's inside
 
-1. **Fork or clone this repo.**
-2. **Push it to your own GitHub account** (see below if you got this as a zip).
-3. In [Netlify](https://app.netlify.com), click **Add new site → Import an existing
-   project**, pick GitHub, and select your repo.
-   - Build command: leave blank
-   - Publish directory: `public`
-   - Functions directory: `netlify/functions` (auto-detected from `netlify.toml`)
-4. Before the first deploy (or right after), go to **Site configuration →
-   Environment variables** and add:
-   - `ADMIN_PASSWORD` = whatever you want your control-room password to be
-   (tick "Contains secret values")
-5. Deploy.
+| | |
+|---|---|
+| 🎭 **Mood escalation** | Chill → frustrated → ugly, with color, smoke, and expression changes as the game goes on |
+| 🫧 **Mr. Haze roams** | He floats to random spots on screen instead of sitting still |
+| 🔒 **Admin-only control room** | Locked behind `ADMIN_PASSWORD`; the player never sees it |
+| 👥 **Multiple admins** | Share one control room; the log tags who typed what |
+| 📸 **Picture reveal** | Attach an image to the final guess |
+| 👁️ **Opt-in "aura" camera** | Asks first, shows the player their own live feed the whole time, nothing saved |
+| 🔁 **Clean refresh** | Reloading the player page always starts a brand-new game |
+| 🎉 **PRANKED banner** | Appears 30 seconds after the final guess |
 
-Your links:
-- Player: `https://yoursite.netlify.app/`
-- Admin / control room: `https://yoursite.netlify.app/boss.html`
+<img src="assets/divider.svg" width="100%">
 
-## Pushing this to your own GitHub repo
-
-If you downloaded this as a zip rather than cloning it with git, turn it into a
-repo first:
+## 🚀 Deploy it
 
 ```bash
-cd mindreader
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-git push -u origin main
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+cd YOUR-REPO
+npm install
 ```
 
-Create the empty `YOUR-REPO` on github.com first (no README/license, so there's
-nothing to conflict with), then swap the remote URL above for your own.
+1. Push this repo to your own GitHub (or just use your clone).
+2. In [Netlify](https://app.netlify.com): **Add new site → Import an existing
+   project → GitHub** → pick your repo.
+   - Build command: *(leave blank)*
+   - Publish directory: `public`
+   - Functions directory: `netlify/functions`
+3. **Site configuration → Environment variables** → add `ADMIN_PASSWORD`
+   (tick *Contains secret values*).
+4. Deploy.
 
-## Local development
+| Link | Who it's for |
+|---|---|
+| `https://yoursite.netlify.app/` | Your friend |
+| `https://yoursite.netlify.app/boss.html` | You (needs the password) |
+
+<img src="assets/divider.svg" width="100%">
+
+## 🛠 Local dev (localhost only, nothing public)
+
+Run the whole thing on your own machine with nobody outside your network able to
+reach it — no Netlify site, no deploy, no public link at all.
 
 ```bash
 npm install
+npx netlify-cli login      # one-time, needed even for local-only dev
 npx netlify-cli dev
 ```
 
-This serves `public/` and the function together on `localhost:8888`, with your
-`ADMIN_PASSWORD` pulled from `netlify env:set` or a local `.env` file (git-ignored).
+- `netlify-cli dev` starts a local server, by default at **`http://localhost:8888`**,
+  running `public/` and the function (`netlify/functions/api.mjs`) together —
+  exactly like the real thing, just on your computer.
+- Set your password for this session before starting it:
+  ```bash
+  ADMIN_PASSWORD=yourpassword npx netlify-cli dev
+  ```
+  (Windows PowerShell: `$env:ADMIN_PASSWORD="yourpassword"; npx netlify-cli dev`)
+- Open these on the *same* computer:
+  - Player: `http://localhost:8888/`
+  - Admin: `http://localhost:8888/boss.html`
+- To let a friend on your **same Wi-Fi** (not the whole internet) join, find your
+  computer's local IP (`ipconfig` on Windows, `ifconfig`/`ip a` on Mac/Linux —
+  something like `192.168.1.23`) and have them open
+  `http://192.168.1.23:8888/` instead of `localhost`. Your computer has to stay
+  on and running `netlify-cli dev` the whole time.
+- `Ctrl+C` stops the server; nothing is reachable once it's closed, and nothing
+  was ever deployed anywhere.
 
-## Notes
-- State is shared globally per deploy (one game at a time). Fine for pranking one
-  friend; not meant for concurrent strangers.
-- The admin log and the "aura" camera feed are gated by `x-pass` header matching
-  `ADMIN_PASSWORD` — treat this value like a real secret.
+<img src="assets/divider.svg" width="100%">
+
+## 🧭 Stack
+
+- Plain HTML/CSS/JS front end (`public/`)
+- One Netlify Function (`netlify/functions/api.mjs`) for shared game state
+- [Netlify Blobs](https://docs.netlify.com/blobs/overview/) — no database needed
+
+<img src="assets/divider.svg" width="100%">
+
+## 🤝 Contributing
+
+Issues and PRs welcome: new moods, question packs, better animations, all good.
+
+## 📜 License
+
+MIT — see [LICENSE](LICENSE).
+
+<p align="center"><img src="assets/footer.svg" alt="Built with consent in mind" width="100%"></p>

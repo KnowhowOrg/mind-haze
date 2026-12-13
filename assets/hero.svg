@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="100%">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#3b2470"/>
+      <stop offset="60%" stop-color="#1a1030"/>
+      <stop offset="100%" stop-color="#120a24"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#d9ffe0"/>
+      <stop offset="45%" stop-color="#5fc77a"/>
+      <stop offset="80%" stop-color="#2c7a46"/>
+    </radialGradient>
+    <style>
+      .title{font:700 46px 'Trebuchet MS',Arial,sans-serif;fill:#ffd24a;
+        filter:drop-shadow(2px 2px 0 #2c7a46)}
+      .sub{font:italic 18px 'Trebuchet MS',Arial,sans-serif;fill:#f4ecd8;opacity:.8}
+      #genie{animation:float 3.4s ease-in-out infinite}
+      @keyframes float{50%{transform:translateY(-14px)}}
+      .eye{animation:blink 4.5s infinite}
+      @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+      .puff{animation:rise 3s ease-out infinite}
+      .puff:nth-of-type(2){animation-delay:1s}
+      .puff:nth-of-type(3){animation-delay:2s}
+      @keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.6)}
+        15%{opacity:.8}100%{opacity:0;transform:translate(26px,-90px) scale(2.2)}}
+      .star{animation:twinkle 2.4s ease-in-out infinite}
+      .star:nth-of-type(2){animation-delay:.6s}
+      .star:nth-of-type(3){animation-delay:1.2s}
+      .star:nth-of-type(4){animation-delay:1.8s}
+      @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+    </style>
+  </defs>
+
+  <rect width="900" height="260" fill="url(#bg)"/>
+
+  <g fill="#ffd24a" font-size="20">
+    <text class="star" x="60" y="40">&#10022;</text>
+    <text class="star" x="820" y="60">&#10022;</text>
+    <text class="star" x="760" y="200">&#10022;</text>
+    <text class="star" x="40" y="210">&#10022;</text>
+  </g>
+
+  <text class="title" x="40" y="80">Mr. Haze</text>
+  <text class="sub" x="40" y="108">the mind reader &#183; very chill &#183; mostly awake</text>
+
+  <clipPath id="typeClipPath"><rect class="typeClip" x="40" y="0" width="0" height="300"><animate attributeName="width" values="0;620;620;0" keyTimes="0;0.35;0.85;1" dur="7s" repeatCount="indefinite"/></rect></clipPath>
+  <text x="40" y="150" font="20px 'Trebuchet MS',Arial,sans-serif" fill="#7bd88f" clip-path="url(#typeClipPath)">
+    Duuude... think of a person. I'll, like, totally find out who.
+  </text>
+
+  <g id="genie" transform="translate(700,70)">
+    <circle r="78" fill="url(#skin)"/>
+    <g class="puff" fill="#e8e4ff" opacity="0"><ellipse cx="60" cy="10" rx="13" ry="13"/></g>
+    <g class="puff" fill="#e8e4ff" opacity="0"><ellipse cx="60" cy="10" rx="13" ry="13"/></g>
+    <g class="puff" fill="#e8e4ff" opacity="0"><ellipse cx="60" cy="10" rx="13" ry="13"/></g>
+    <rect x="52" y="24" width="30" height="5" rx="3" fill="#f4ecd8" transform="rotate(-14 52 24)"/>
+    <g class="eye" transform="translate(-26,-6)"><circle r="15" fill="#fff"/><circle r="7" fill="#e8493f" cy="4"/></g>
+    <g class="eye" transform="translate(22,-6)"><circle r="15" fill="#fff"/><circle r="7" fill="#e8493f" cy="4"/></g>
+    <path d="M -22 32 Q 0 50 22 32" stroke="#1c5e36" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

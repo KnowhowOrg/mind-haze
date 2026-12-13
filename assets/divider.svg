@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 40" width="100%">
+  <defs>
+    <style>
+      .dash{stroke-dasharray:10 14;animation:march 2s linear infinite}
+      @keyframes march{to{stroke-dashoffset:-48}}
+      .puff{animation:drift 4s ease-in-out infinite}
+      @keyframes drift{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(18px);opacity:1}}
+    </style>
+  </defs>
+  <line class="dash" x1="0" y1="20" x2="900" y2="20" stroke="#5fc77a" stroke-width="2"/>
+  <circle class="puff" cx="150" cy="20" r="6" fill="#7bd88f"/>
+  <circle class="puff" cx="450" cy="20" r="6" fill="#ffd24a" style="animation-delay:1.2s"/>
+  <circle class="puff" cx="750" cy="20" r="6" fill="#7bd88f" style="animation-delay:2.4s"/>
+</svg>

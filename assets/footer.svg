@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100" width="100%">
+  <defs>
+    <style>
+      .box{animation:glow 2.4s ease-in-out infinite}
+      @keyframes glow{0%,100%{stroke:#ffd24a;filter:drop-shadow(0 0 2px #ffd24a66)}
+        50%{stroke:#ff9d4a;filter:drop-shadow(0 0 14px #ff9d4aaa)}}
+      .msg{font:700 20px 'Trebuchet MS',Arial,sans-serif;fill:#f4ecd8}
+      .eye{animation:wiggle 1.8s ease-in-out infinite}
+      @keyframes wiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+    </style>
+  </defs>
+  <rect width="900" height="100" fill="#1a1030"/>
+  <rect class="box" x="30" y="15" width="840" height="70" rx="18" fill="none" stroke="#ffd24a" stroke-width="3"/>
+  <text class="eye" x="60" y="60" font-size="30">&#128064;</text>
+  <text class="msg" x="110" y="58">Built with consent in mind &#8212; don't use this to actually spy on anyone.</text>
+</svg>
