@@ -35,7 +35,7 @@ full mood-and-color transformation for the big reveal.
 ## 🚀 Deploy it
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+git clone https://github.com/KnowhowOrg/mind-haze.git
 cd YOUR-REPO
 npm install
 ```
