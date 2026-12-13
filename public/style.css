@@ -1,0 +1,142 @@
+:root{--bg:#1a1030;--haze:#7bd88f;--gold:#ffd24a;--ink:#f4ecd8;--eye:#e8493f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);text-align:center;
+background:radial-gradient(ellipse at 50% 0%,#3b2470 0%,var(--bg) 60%);
+font:18px/1.5 'Trebuchet MS',system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:24px 16px 60px;position:relative;z-index:1}
+h1{font:400 38px/1.1 'Bowlby One','Arial Black',Impact,sans-serif;color:var(--haze);
+margin:0 0 4px;text-shadow:3px 3px 0 #2c7a46}
+.sub{margin:0 0 18px;font-style:italic;opacity:.75;font-size:15px}
+#q{font-size:23px;min-height:70px}
+button,input{font:inherit;width:100%;padding:12px;margin:5px 0;border-radius:12px;
+border:2px solid var(--haze);background:#241547;color:var(--ink)}
+button{background:var(--haze);color:#10301b;font-weight:700;cursor:pointer;transition:transform .15s}
+button:hover{transform:scale(1.03)}button:active{transform:scale(.96)}
+button.alt{background:transparent;color:var(--haze)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(14px)}}
+/* Mr. Haze */
+:root{--gx:50%;--gy:0px;--gr:0deg}
+#genieSlot{height:170px;margin:10px 0 22px;position:relative}
+#genieWrap{position:relative;width:170px;margin:0 auto;transition:transform .2s}
+#genieWrap.roam{position:fixed;top:0;left:0;z-index:4;width:170px;
+  transform:translate(calc(var(--gx) - 85px),var(--gy)) rotate(var(--gr));
+  transition:transform 2.3s cubic-bezier(.45,0,.4,1)}
+#genie{position:relative;width:170px;height:170px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#d9ffe0,#5fc77a 45%,#2c7a46 80%);
+box-shadow:0 0 50px #5fc77a88;animation:float 3.4s ease-in-out infinite;transition:background 1.4s,box-shadow 1.4s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.brow{position:absolute;top:50px;width:26px;height:6px;border-radius:4px;background:#1c5e36;
+opacity:0;transform-origin:center;transition:opacity .4s,transform .4s}
+.brow.l{left:34px}.brow.r{right:34px;transform:scaleX(-1)}
+.eye{position:absolute;top:58px;width:34px;height:34px;border-radius:50%;background:#fff;overflow:hidden}
+.eye.l{left:36px}.eye.r{right:36px}
+.eye::before{content:"";position:absolute;inset:14px 6px 4px;border-radius:50%;background:var(--eye)}
+.eye::after{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:#2c9c58;
+border-bottom:3px solid #1c5e36;animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{height:20px}95%{height:34px}}
+.mouth{position:absolute;left:62px;bottom:38px;width:46px;height:20px;border-bottom:5px solid #1c5e36;border-radius:0 0 50px 50px}
+.joint{position:absolute;right:-22px;bottom:34px;width:64px;height:9px;border-radius:5px;
+background:#f4ecd8;transform:rotate(-14deg);box-shadow:inset -14px 0 #e8873f}
+.puff{position:absolute;right:-30px;bottom:44px;width:26px;height:26px;border-radius:50%;
+background:#e8e4ff;opacity:0;filter:blur(3px);animation:smoke 3.2s ease-out infinite}
+.puff:nth-of-type(2){animation-delay:1.1s}.puff:nth-of-type(3){animation-delay:2.1s}.puff:nth-of-type(4){animation-delay:3s;right:-18px;bottom:52px}
+@keyframes smoke{10%{opacity:.7}to{transform:translate(30px,-190px) scale(3.4);opacity:0}}
+#genie.busy{animation:float .9s ease-in-out infinite}
+#genie.busy .puff{animation-duration:1.4s}
+#pic{display:none;width:100%;max-height:340px;object-fit:contain;border-radius:16px;
+border:4px solid var(--gold);margin:8px 0 12px;box-shadow:0 0 30px #ffd24a66}
+.cloud{position:fixed;bottom:-80px;border-radius:50%;background:#cfc6ff;opacity:.08;filter:blur(18px);
+pointer-events:none;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-120vh) scale(1.6)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.cloud{display:none}}
+
+/* ---- v2: menu bar, home screen, moods ---- */
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+padding:8px 14px;background:#12082acc;backdrop-filter:blur(8px);border-bottom:2px solid #2c7a46}
+nav b{font:400 18px 'Bowlby One','Arial Black',sans-serif;color:var(--haze)}
+nav div{display:flex;gap:6px}
+nav button{width:auto;margin:0;padding:6px 12px;font-size:14px;border-radius:999px}
+.wave span{display:inline-block;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{50%{transform:translateY(-9px) rotate(-3deg);color:var(--gold)}}
+#hud{display:none;margin:0 auto 6px;max-width:300px;font-size:14px}
+#bar{height:8px;border-radius:9px;background:#ffffff1f;overflow:hidden;margin-top:4px}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--haze),var(--gold));transition:width .6s}
+#b button.yes{background:#7bd88f}#b button.no{background:#ff7a6b}#b button.dk{background:#ffd24a}
+#b button.pr{background:#b5ecc0}#b button.pn{background:#ffb9a9}
+#b button.go{animation:pop .45s both,pulse 1.6s 1s infinite;font-size:22px}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 28px var(--haze)}}
+.dots{display:none;margin-top:-6px}.dots i{display:inline-block;width:11px;height:11px;margin:0 4px;
+border-radius:50%;background:var(--gold);animation:dot .8s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{to{transform:translateY(-12px);opacity:.3}}
+/* genie moods */
+#genie{transition:filter .6s}
+#genie.mood-think{animation:wobble .8s ease-in-out infinite}
+#genie.mood-think .puff{animation-duration:1.2s}
+#genie.mood-think .eye::after{height:8px;animation:none}
+#genie.mood-ask{animation:tilt 2.6s ease-in-out infinite}
+#genie.mood-ask .eye::after{height:9px}
+#genie.mood-guess{animation:shake .14s linear 8,zoom .9s .9s both}
+#genie.mood-guess .eye::after{height:2px;animation:none}
+#genie.mood-win{animation:joy .6s ease-in-out infinite}
+#genie.mood-win .eye::after{height:34px;animation:none}
+#genie.mood-win .mouth{height:30px;border-bottom-width:8px}
+#genie.mood-lose{animation:sad 3s ease-in-out infinite;filter:saturate(.4) brightness(.85)}
+#genie.mood-lose .mouth{border-bottom:0;border-top:5px solid #1c5e36;border-radius:50px 50px 0 0;bottom:30px}
+@keyframes wobble{25%{transform:rotate(-7deg) translateY(-6px)}75%{transform:rotate(7deg) translateY(-6px)}}
+@keyframes tilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(6deg) translateY(-10px)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes zoom{50%{transform:scale(1.18)}to{transform:scale(1)}}
+@keyframes joy{50%{transform:translateY(-34px) rotate(7deg) scale(1.08)}}
+@keyframes sad{50%{transform:translateY(9px) scale(.94)}}
+/* escalation: chill -> frustrated -> ugly, layered on top of the mood-* classes */
+.tier-frustrated #genie{background:radial-gradient(circle at 35% 30%,#ffe9c8,#e0a23f 45%,#8a4d12 80%);
+box-shadow:0 0 50px #e0a23f99}
+.tier-frustrated .brow{opacity:1;transform:translateY(-3px) rotate(-10deg)}
+.tier-frustrated .brow.r{transform:scaleX(-1) translateY(-3px) rotate(-10deg)}
+.tier-frustrated .puff{animation-duration:1.6s!important}
+.tier-frustrated.mood-ask,.tier-frustrated.mood-think{animation-duration:.6s!important}
+.tier-ugly #genie{background:radial-gradient(circle at 40% 35%,#e8ffb0,#9ebf2e 40%,#4c5a12 85%);
+box-shadow:0 0 70px #c6ff4a99}
+.tier-ugly .brow{opacity:1;background:#2b1a05;transform:translateY(1px) rotate(-22deg) scaleY(1.3)}
+.tier-ugly .brow.r{transform:scaleX(-1) translateY(1px) rotate(-22deg) scaleY(1.3)}
+.tier-ugly .eye{width:40px;height:30px;border-radius:40% 60% 55% 45%}
+.tier-ugly .eye.l{top:54px;transform:rotate(-6deg)}
+.tier-ugly .eye.r{top:62px;transform:rotate(9deg) scale(1.15)}
+.tier-ugly .mouth{width:58px;height:26px;border-bottom-width:7px;border-radius:0 0 40px 60px;
+transform:skewX(-8deg);left:56px}
+.tier-ugly .puff{animation-duration:1s!important;filter:blur(2px) saturate(1.4) hue-rotate(40deg)}
+.tier-ugly .joint{width:76px;right:-30px}
+.tier-ugly.mood-guess{animation:uglyShake .1s linear 16,uglyZoom 1.1s .95s both!important}
+@keyframes uglyShake{20%{transform:translateX(-10px) rotate(-3deg)}60%{transform:translateX(10px) rotate(3deg)}}
+@keyframes uglyZoom{50%{transform:scale(1.3) rotate(-4deg)}to{transform:scale(1.12)}}
+#pic.reveal{animation:reveal .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes reveal{from{opacity:0;transform:scale(.2) rotate(-12deg)}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#flash.go{animation:flash .7s ease-out}@keyframes flash{from{opacity:.85}}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:8;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+body.gloom{transition:filter 1s;filter:saturate(.5) brightness(.85)}
+dialog{max-width:420px;border:3px solid var(--haze);border-radius:18px;background:#1a1030;color:var(--ink);text-align:left}
+dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .4s both}
+#warn{display:none;max-width:340px;margin:0 auto 14px;padding:10px 14px;border:2px dashed var(--gold);
+border-radius:12px;background:#ffd24a1a;color:var(--gold);font-size:15px;animation:blinkw 2.4s ease-in-out infinite}
+@keyframes blinkw{50%{box-shadow:0 0 22px #ffd24a88;background:#ffd24a2e}}
+
+/* ---- aura (live camera, opt-in) ---- */
+#auraBox{margin-top:18px}
+#auraBtn{max-width:320px;margin:0 auto;display:block;border-color:var(--gold);color:var(--gold)}
+#auraLive{max-width:320px;margin:0 auto}
+#selfVid{width:100%;border-radius:14px;border:3px solid #ff5b5b;transform:scaleX(-1)}
+.auraNote{font-size:13px;color:#ff8c84;margin:6px 0}
+
+/* ---- final prank reveal ---- */
+#prank{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;
+justify-content:center;gap:18px;background:#0b0618ee;backdrop-filter:blur(4px);text-align:center;padding:20px}
+#prank .big{font:400 clamp(28px,7vw,48px) 'Bowlby One','Arial Black',sans-serif;color:var(--gold);
+margin:0;text-shadow:3px 3px 0 #b3471f;animation:pop .6s both,wobble 2.4s 1s ease-in-out infinite}
+#prank a{color:var(--haze);font-size:18px;text-decoration:underline;word-break:break-all}
+body.pranked{overflow:hidden}
